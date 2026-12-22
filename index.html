@@ -1,65 +1,184 @@
-<nav>
-  <ul>
-    <li><a href="#about">About</a></li>
-    <li><a href="#skills">Skills</a></li>
-    <li><a href="#projects">Projects</a></li>
-    <li><a href="#contact">Contact</a></li>
-  </ul>
-</nav>
-
-
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>About Me</title>
-  <!-- Link external CSS -->
-  <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flash-0p | Engineering Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Fonts: Plus Jakarta Sans (Modern SaaS Standard) -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <!-- AOS for high-end scroll reveals -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
 </head>
-<body>
-  <header>
-    <h1>Hi, I'm Praveer 👋</h1>
-    <p>Creative Developer | Tech Enthusiast | Problem Solver</p>
-    <!-- Theme toggle button -->
-    <button id="theme-toggle">🌙 Dark Mode</button>
-  </header>
+<body class="no-scrollbar">
 
-  <main>
-    <section>
-      <h2>About Me</h2>
-      <div class="card">
-        <p>
-          I'm passionate about building modern web experiences with clean design and efficient code.
-        </p>
-      </div>
+    <!-- The "Vercel" Style Grain -->
+    <div class="noise-overlay"></div>
+
+    <nav>
+        <div class="container nav-container">
+            <div class="logo">Flash<span class="accent">-0p</span></div>
+            <div class="nav-links">
+                <a href="#projects">Works</a>
+                <a href="#about">About</a>
+                <button id="theme-toggle" aria-label="Toggle Theme">
+                    <div class="toggle-track">
+                      <div class="toggle-thumb">
+                        <i data-lucide="moon" id="theme-icon"></i>
+                      </div>
+                    </div>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="container">
+            <div class="hero-content" data-aos="fade-up" data-aos-duration="1200">
+                <div class="badge" data-aos="fade-up" data-aos-delay="100">System.Available</div>
+                <h1 class="main-title">Engineering <span class="text-gradient">Digital Systems</span> with precision.</h1>
+                <p class="hero-description">
+                    I build high-performance, scalable software. My approach blends the technical rigor of 
+                    backend architecture with the aesthetic clarity of modern product design.
+                </p>
+                <div class="hero-actions">
+                    <a href="#projects" class="btn-primary">Explore Projects</a>
+                    <a href="https://github.com/Flash-0p" class="btn-outline">View GitHub</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section id="projects" class="container">
+        <div class="section-header" data-aos="fade-up">
+            <h2 class="section-title">Selected Works</h2>
+            <p class="section-subtitle">A curated selection of technical deployments.</p>
+        </div>
+
+        <div class="bento-grid">
+            <!-- Large Feature Project (The "Linear" Style) -->
+            <div class="bento-card large" data-aos="fade-up">
+                <div class="card-content">
+                    <div class="card-header">
+                        <span class="category">Full-Stack</span>
+                        <i data-lucide="layers" class="icon"></i>
+                    </div>
+                    <h3 class="project-title">Enterprise Architecture</h3>
+                    <p class="project-desc">
+                        Built a distributed system capable of handling high-concurrency requests. 
+                        Focused on low-latency data synchronization and robust error handling.
+                    </p>
+                    <div class="card-footer">
+                        <div class="tech-pills">
+                            <span>Python</span> <span>FastAPI</span> <span>Redis</span>
+                        </div>
+                        <a href="#" class="view-btn"><i data-lucide="arrow-up-right"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Smaller Bento Tiles -->
+            <div class="bento-card" data-aos="fade-up" data-aos-delay="100">
+                <div class="card-content">
+                    <div class="card-header">
+                        <span class="category">DevOps</span>
+                        <i data-lucide="terminal" class="icon"></i>
+                    </div>
+                    <h3 class="project-title">CI/CD Pipeline</h3>
+                    <p class="project-desc">Automated deployment cycles reducing mean time to recovery by 40%.</p>
+                    <div class="card-footer">
+                        <div class="tech-pills">
+                            <span>Docker</span> <span>GitHub Actions</span>
+                        </div>
+                        <a href="#" class="view-btn"><i data-lucide="arrow-up-right"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bento-card" data-aos="fade-up" data-aos-delay="200">
+                <div class="card-content">
+                    <div class="card-header">
+                        <span class="category">Data</span>
+                        <i data-lucide="database" class="icon"></i>
+                    </div>
+                    <h3 class="project-title">Analytics Engine</h3>
+                    <p class="project-desc">A real-time data processing engine designed for large-scale telemetry.</p>
+                    <div class="card-footer">
+                        <div class="tech-pills">
+                            <span>SQL</span> <span>NoSQL</span>
+                        </div>
+                        <a href="#" class="view-btn"><i data-lucide="arrow-up-right"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
     </section>
 
-    <section>
-      <h2>Skills</h2>
-      <div class="card">
-        <p>💻 Frontend: HTML, CSS, JavaScript, React</p>
-        <p>⚙️ Backend: Node.js, Express</p>
-        <p>🎨 Design: Figma, UI/UX principles</p>
-      </div>
+    <section id="about" class="container">
+        <div class="section-header" data-aos="fade-up">
+            <h2 class="section-title">The Stack</h2>
+            <p class="section-subtitle">Technologies I use to build the future.</p>
+        </div>
+        <div class="skills-grid" data-aos="fade-up">
+            <div class="skill-pill">Python</div>
+            <div class="skill-pill">TypeScript</div>
+            <div class="skill-pill">React</div>
+            <div class="skill-pill">PostgreSQL</div>
+            <div class="skill-pill">AWS</div>
+            <div class="skill-pill">Docker</div>
+            <div class="skill-pill">Linux</div>
+            <div class="skill-pill">System Design</div>
+        </div>
     </section>
 
-    <section>
-      <h2>Contact</h2>
-      <div class="card">
-        <p>📧 Email: <a href="mailto:youremail@example.com">youremail@example.com</a></p>
-        <p>🔗 LinkedIn: <a href="#">linkedin.com/in/yourprofile</a></p>
-        <p>💻 GitHub: <a href="#">github.com/yourusername</a></p>
-      </div>
+        <section id="process" class="container">
+        <div class="section-header" data-aos="fade-up">
+            <h2 class="section-title">The Process</h2>
+            <p class="section-subtitle">How I bring ideas to life.</p>
+        </div>
+
+        <div class="process-grid">
+            <!-- Step 01 -->
+            <div class="process-step" data-aos="fade-up" data-aos-delay="100">
+                <span class="step-num">01</span>
+                <h3 class="step-title">Discovery</h3>
+                <p class="step-desc">Understanding the core "Why" before the "How." I deep dive into requirements and user needs.</p>
+            </div>
+
+            <!-- Step 02 -->
+            <div class="process-step" data-aos="fade-up" data-aos-delay="200">
+                <span class="step-num">02</span>
+                <h3 class="step-title">Architecture</h3>
+                <p class="step-desc">Mapping out data flows, system design, and choosing the right tech stack for longevity.</p>
+            </div>
+
+            <!-- Step 03 -->
+            <div class="process-step" data-aos="fade-up" data-aos-delay="300">
+                <span class="step-num">03</span>
+                <h3 class="step-title">Execution</h3>
+                <p class="step-desc">Writing clean, modular, and highly-performant code with a focus on readability.</p>
+            </div>
     </section>
-  </main>
 
-  <footer>
-    <p>© 2025 Praveer. Built with ❤️.</p>
-  </footer>
 
-  <!-- Link external JS -->
-  <script src="script.js"></script>
+    <footer class="container">
+        <div class="footer-content">
+            <div class="footer-info">
+                <p>Let's build something meaningful.</p>
+                <a href="mailto:hello@flash-0p.com" class="contact-link">hello@flash-0p.com</a>
+            </div>
+            <div class="socials">
+                <a href="https://github.com/Flash-0p">GitHub</a>
+                <a href="#">LinkedIn</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="script.js"></script>
+    <script>
+      lucide.createIcons();
+    </script>
 </body>
 </html>
-

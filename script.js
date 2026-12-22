@@ -1,70 +1,47 @@
-// Example: Add a smooth fade-in animation when the page loads
-document.addEventListener("DOMContentLoaded", () => {
-  const cards = document.querySelectorAll(".card");
-  cards.forEach((card, index) => {
-    card.style.opacity = 0;
-    card.style.transform = "translateY(20px)";
-    setTimeout(() => {
-      card.style.transition = "all 0.6s ease";
-      card.style.opacity = 1;
-      card.style.transform = "translateY(0)";
-    }, index * 200); // staggered animation
-  });
+const themeToggle = document.getElementById('theme-toggle');
+const themeIcon = document.getElementById('theme-icon');
+const htmlElement = document.documentElement;
+
+AOS.init({
+    duration: 1000,
+    once: true,
+    easing: 'ease-out-cubic'
 });
 
-document.addEventListener("DOMContentLoaded", () => {
-  const toggleBtn = document.getElementById("theme-toggle");
+const savedTheme = localStorage.getItem('theme');
+const systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
 
-  // Check saved theme in localStorage
-  const savedTheme = localStorage.getItem("theme");
-  if (savedTheme === "light") {
-    document.body.classList.add("light-mode");
-    toggleBtn.textContent = "☀️ Light Mode";
-  }
+if (savedTheme) {
+    htmlElement.setAttribute('data-theme', savedTheme);
+} else if (systemDark) {
+    htmlElement.setAttribute('data-theme', 'dark');
+}
 
-  toggleBtn.addEventListener("click", () => {
-    document.body.classList.toggle("light-mode");
+updateIcon(htmlElement.getAttribute('data-theme'));
 
-    if (document.body.classList.contains("light-mode")) {
-      toggleBtn.textContent = "☀️ Light Mode";
-      localStorage.setItem("theme", "light");
+themeToggle.addEventListener('click', () => {
+    const current = htmlElement.getAttribute('data-theme');
+    const next = current === 'dark' ? 'light' : 'dark';
+    
+    htmlElement.setAttribute('data-theme', next);
+    localStorage.setItem('theme', next);
+    updateIcon(next);
+});
+
+function updateIcon(theme) {
+    if (theme === 'dark') {
+        themeIcon.setAttribute('data-lucide', 'sun');
     } else {
-      toggleBtn.textContent = "🌙 Dark Mode";
-      localStorage.setItem("theme", "dark");
+        themeIcon.setAttribute('data-lucide', 'moon');
     }
-  });
-});
-
-function typeWriter(element, text, speed = 100) {
-  let i = 0;
-  function typing() {
-    if (i < text.length) {
-      element.innerHTML += text.charAt(i);
-      i++;
-      setTimeout(typing, speed);
-    }
-  }
-  typing();
+    lucide.createIcons();
 }
 
-document.addEventListener("DOMContentLoaded", () => {
-  const header = document.querySelector("header h1");
-  header.innerHTML = "";
-  typeWriter(header, "Hi, I'm Praveer 👋", 120);
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        document.querySelector(this.getAttribute('href')).scrollIntoView({
+            behavior: 'smooth'
+        });
+    });
 });
-
-function revealOnScroll() {
-  const reveals = document.querySelectorAll(".reveal");
-  reveals.forEach(el => {
-    const windowHeight = window.innerHeight;
-    const elementTop = el.getBoundingClientRect().top;
-    if (elementTop < windowHeight - 100) {
-      el.classList.add("active");
-    }
-  });
-}
-
-window.addEventListener("scroll", revealOnScroll);
-
-
-
